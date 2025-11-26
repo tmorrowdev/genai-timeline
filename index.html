@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The History of Generative AI | A Visual Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Segoe UI', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            fluent: {
+              accent: '#0078D4',
+              accentLight: '#4BA0E8',
+              accentDark: '#005A9E',
+              bg: '#F3F3F3',
+              bgDark: '#202020',
+              surface: '#FFFFFF',
+              surfaceDark: '#2D2D2D',
+              text: '#1A1A1A',
+              textDark: '#FFFFFF',
+              textSecondary: '#616161',
+              textSecondaryDark: '#A0A0A0',
+              border: '#E5E5E5',
+              borderDark: '#404040',
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease-out forwards',
+            'reveal': 'reveal 0.8s ease-out forwards',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            reveal: {
+              '0%': { opacity: '0', transform: 'translateX(-20px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(0, 120, 212, 0.3)' },
+              '100%': { boxShadow: '0 0 40px rgba(0, 120, 212, 0.6)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Fluent Design Acrylic Effect */
+    .acrylic {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    .dark .acrylic {
+      background: rgba(45, 45, 45, 0.7);
+    }
+
+    .acrylic-strong {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(40px) saturate(200%);
+      -webkit-backdrop-filter: blur(40px) saturate(200%);
+    }
+
+    .dark .acrylic-strong {
+      background: rgba(32, 32, 32, 0.85);
+    }
+
+    /* Fluent Reveal Effect */
+    .reveal-effect {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reveal-effect::before {
+      content: '';
+      position: absolute;
+      top: var(--mouse-y, -100px);
+      left: var(--mouse-x, -100px);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .reveal-effect:hover::before {
+      opacity: 1;
+    }
+
+    /* Fluent Depth/Shadow */
+    .fluent-shadow {
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.04),
+        0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .fluent-shadow-lg {
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.04),
+        0 16px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .dark .fluent-shadow,
+    .dark .fluent-shadow-lg {
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        0 16px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Timeline Styles */
+    .timeline-line {
+      background: linear-gradient(180deg,
+        transparent 0%,
+        #0078D4 5%,
+        #0078D4 95%,
+        transparent 100%
+      );
+    }
+
+    .timeline-dot {
+      box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.2);
+    }
+
+    .timeline-dot.active {
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    /* Scroll animations */
+    .timeline-item {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item:nth-child(even) {
+      transform: translateY(40px) translateX(20px);
+    }
+
+    .timeline-item:nth-child(even).visible {
+      transform: translateY(0) translateX(0);
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Selection */
+    ::selection {
+      background-color: #0078D4;
+      color: white;
+    }
+
+    /* Focus states */
+    *:focus-visible {
+      outline: 2px solid #0078D4;
+      outline-offset: 2px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #C4C4C4;
+      border-radius: 4px;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+      background: #505050;
+    }
+
+    /* Background gradient mesh */
+    .gradient-mesh {
+      background:
+        radial-gradient(at 20% 20%, rgba(0, 120, 212, 0.08) 0%, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(0, 120, 212, 0.05) 0%, transparent 50%),
+        radial-gradient(at 40% 60%, rgba(100, 149, 237, 0.05) 0%, transparent 50%);
+    }
+
+    .dark .gradient-mesh {
+      background:
+        radial-gradient(at 20% 20%, rgba(0, 120, 212, 0.15) 0%, transparent 50%),
+        radial-gradient(at 80% 80%, rgba(0, 120, 212, 0.1) 0%, transparent 50%),
+        radial-gradient(at 40% 60%, rgba(100, 149, 237, 0.08) 0%, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-fluent-bg dark:bg-fluent-bgDark text-fluent-text dark:text-fluent-textDark font-sans transition-colors duration-300">
+
+  <!-- Background -->
+  <div class="fixed inset-0 gradient-mesh pointer-events-none"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 acrylic border-b border-fluent-border dark:border-fluent-borderDark">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-fluent-accent flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <span class="font-semibold text-lg">GenAI Timeline</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="#timeline" class="text-sm font-medium text-fluent-textSecondary dark:text-fluent-textSecondaryDark hover:text-fluent-accent transition-colors">Timeline</a>
+        <a href="#about" class="text-sm font-medium text-fluent-textSecondary dark:text-fluent-textSecondaryDark hover:text-fluent-accent transition-colors">About</a>
+
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="w-10 h-10 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center transition-colors reveal-effect">
+          <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative min-h-screen flex items-center justify-center px-6 pt-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fluent-accent/10 text-fluent-accent text-sm font-medium mb-8">
+        <span class="w-2 h-2 rounded-full bg-fluent-accent animate-pulse"></span>
+        Interactive Timeline
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-light tracking-tight mb-6 leading-tight">
+        The History of
+        <span class="block font-semibold bg-gradient-to-r from-fluent-accent to-fluent-accentLight bg-clip-text text-transparent">
+          Generative AI
+        </span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-fluent-textSecondary dark:text-fluent-textSecondaryDark font-light max-w-2xl mx-auto mb-12 leading-relaxed">
+        From the first perceptron to ChatGPT. Explore seven decades of breakthroughs that shaped the AI revolution.
+      </p>
+
+      <a href="#timeline" class="inline-flex items-center gap-3 px-8 py-4 bg-fluent-accent hover:bg-fluent-accentDark text-white rounded-lg font-medium transition-all fluent-shadow hover:fluent-shadow-lg transform hover:-translate-y-0.5">
+        Explore Timeline
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+      <span class="text-xs font-medium tracking-wider uppercase">Scroll</span>
+      <div class="w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2">
+        <div class="w-1 h-2 rounded-full bg-current animate-bounce"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="relative py-32 px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Section Header -->
+      <div class="text-center mb-20">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-4">Key Milestones</h2>
+        <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark max-w-xl mx-auto">
+          Each breakthrough built upon decades of research, culminating in today's generative AI systems.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative">
+        <!-- Central Line -->
+        <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line transform md:-translate-x-1/2"></div>
+
+        <!-- Timeline Items -->
+        <div class="space-y-16">
+
+          <!-- 1958 - Perceptron -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">1958</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">The Perceptron</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Frank Rosenblatt at Cornell Aeronautical Laboratory creates the Perceptron, the first artificial neural network capable of learning. Implemented on custom hardware called the Mark I Perceptron, it could recognize simple patterns.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Frank Rosenblatt
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">1958</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">The Perceptron</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                Frank Rosenblatt creates the first artificial neural network capable of learning.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 1986 - Backpropagation -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect">
+                <span class="text-fluent-accent font-semibold text-sm">1986</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Backpropagation</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  David Rumelhart, Geoffrey Hinton, and Ronald Williams publish "Learning representations by back-propagating errors" in Nature, popularizing the backpropagation algorithm that enables training deep neural networks.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Rumelhart, Hinton, Williams
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1997 - LSTM -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">1997</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Long Short-Term Memory</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Sepp Hochreiter and Jurgen Schmidhuber publish the LSTM architecture, solving the vanishing gradient problem and enabling neural networks to learn long-range dependencies in sequential data.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Hochreiter & Schmidhuber
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">1997</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">Long Short-Term Memory</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                LSTM architecture solves the vanishing gradient problem for sequential data.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2014 - GANs -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect">
+                <span class="text-fluent-accent font-semibold text-sm">June 2014</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Generative Adversarial Networks</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Ian Goodfellow and colleagues at the University of Montreal introduce GANs, where two neural networks compete: a generator creates fake data while a discriminator tries to detect it. This adversarial training produces remarkably realistic outputs.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Ian Goodfellow et al.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2014 - VAE -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">December 2014</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Variational Autoencoders</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Diederik Kingma and Max Welling publish "Auto-Encoding Variational Bayes," introducing VAEs. These models learn compressed representations of data and can generate new samples by sampling from the learned latent space.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Kingma & Welling
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">December 2014</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">Variational Autoencoders</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                VAEs enable generation by learning compressed latent representations.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2017 - Transformer -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-fluent-accent rounded-full timeline-dot active transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow-lg reveal-effect border-2 border-fluent-accent/30">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-fluent-accent font-semibold text-sm">June 2017</span>
+                  <span class="px-2 py-0.5 bg-fluent-accent/10 text-fluent-accent text-xs rounded-full font-medium">Landmark</span>
+                </div>
+                <h3 class="text-xl font-semibold mt-1 mb-2">The Transformer</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Google researchers publish "Attention Is All You Need," introducing the Transformer architecture. By using self-attention mechanisms instead of recurrence, Transformers can process sequences in parallel and capture long-range dependencies more effectively.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Vaswani, Shazeer, Parmar et al. (Google)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2018 - GPT-1 -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">June 2018</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">GPT-1</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI releases GPT-1 (Generative Pre-trained Transformer) with 117 million parameters. It demonstrates that unsupervised pre-training on large text corpora, followed by supervised fine-tuning, achieves strong results on NLP tasks.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI - 117M parameters
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">June 2018</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">GPT-1</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                OpenAI's first GPT model with 117M parameters demonstrates pre-training effectiveness.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2019 - GPT-2 -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect">
+                <span class="text-fluent-accent font-semibold text-sm">February 2019</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">GPT-2</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI releases GPT-2 with 1.5 billion parameters. Initially withheld due to concerns about misuse, it generates coherent paragraphs of text and demonstrates zero-shot learning capabilities across various tasks.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI - 1.5B parameters
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2020 - GPT-3 -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow-lg reveal-effect border-2 border-fluent-accent/30 inline-block text-left">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-fluent-accent font-semibold text-sm">June 2020</span>
+                  <span class="px-2 py-0.5 bg-fluent-accent/10 text-fluent-accent text-xs rounded-full font-medium">Landmark</span>
+                </div>
+                <h3 class="text-xl font-semibold mt-1 mb-2">GPT-3</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI releases GPT-3 with 175 billion parameters, a 100x increase over GPT-2. It exhibits remarkable few-shot learning, writing code, essays, poetry, and more from simple prompts. This marks the emergence of "foundation models."
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI - 175B parameters
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-fluent-accent rounded-full timeline-dot active transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">June 2020</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">GPT-3</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                175B parameter model exhibits remarkable few-shot learning capabilities.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2021 - DALL-E -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect">
+                <span class="text-fluent-accent font-semibold text-sm">January 2021</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">DALL-E & CLIP</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI introduces DALL-E, a 12-billion parameter model that generates images from text descriptions, and CLIP, which understands images and text together. This marks the beginning of practical text-to-image generation.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2022 - Stable Diffusion -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">August 2022</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Stable Diffusion</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Stability AI releases Stable Diffusion, an open-source text-to-image model based on latent diffusion. Unlike DALL-E, it can run on consumer hardware and its weights are publicly available, democratizing AI image generation.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Stability AI, CompVis, Runway
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">August 2022</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">Stable Diffusion</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                Open-source text-to-image model democratizes AI image generation.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2022 - ChatGPT -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-fluent-accent rounded-full timeline-dot active transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow-lg reveal-effect border-2 border-fluent-accent/30">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-fluent-accent font-semibold text-sm">November 2022</span>
+                  <span class="px-2 py-0.5 bg-fluent-accent/10 text-fluent-accent text-xs rounded-full font-medium">Landmark</span>
+                </div>
+                <h3 class="text-xl font-semibold mt-1 mb-2">ChatGPT</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI launches ChatGPT, a conversational AI fine-tuned using Reinforcement Learning from Human Feedback (RLHF). It reaches 100 million users in two months, becoming the fastest-growing consumer application in history.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI - 100M users in 2 months
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2023 - GPT-4 -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">March 2023</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">GPT-4</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI releases GPT-4, a multimodal model accepting both text and images. It scores in the 90th percentile on the bar exam, demonstrates improved reasoning, and significantly reduces hallucinations compared to GPT-3.5.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI - Multimodal
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">March 2023</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">GPT-4</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                Multimodal model with improved reasoning and reduced hallucinations.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2023 - Llama 2 -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect">
+                <span class="text-fluent-accent font-semibold text-sm">July 2023</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Llama 2</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Meta releases Llama 2 as open source, available for commercial use. With models ranging from 7B to 70B parameters, it enables organizations to run capable LLMs on their own infrastructure, accelerating open-source AI development.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Meta - Open Source
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2024 - Sora -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left">
+                <span class="text-fluent-accent font-semibold text-sm">February 2024</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Sora</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  OpenAI announces Sora, a text-to-video model capable of generating photorealistic videos up to one minute long. It understands physical interactions and maintains consistency across frames, representing a leap in video generation.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  OpenAI - Text-to-Video
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">February 2024</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">Sora</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                Text-to-video model generates photorealistic minute-long videos.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+          <!-- 2024 - Claude 3 -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2"></div>
+            <div class="absolute left-8 md:left-1/2 w-4 h-4 bg-fluent-accent rounded-full timeline-dot transform -translate-x-1/2 mt-6"></div>
+            <div class="md:w-1/2 ml-16 md:ml-0 md:pl-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect">
+                <span class="text-fluent-accent font-semibold text-sm">March 2024</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">Claude 3</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  Anthropic releases the Claude 3 family (Haiku, Sonnet, Opus), with Opus matching or exceeding GPT-4 on benchmarks. The models emphasize safety, longer context windows (200K tokens), and improved reasoning capabilities.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Anthropic - 200K context
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2024/2025 - Present -->
+          <div class="timeline-item relative flex items-start gap-8 md:gap-16">
+            <div class="hidden md:block md:w-1/2 text-right pr-8">
+              <div class="acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect inline-block text-left bg-gradient-to-br from-fluent-accent/5 to-transparent">
+                <span class="text-fluent-accent font-semibold text-sm">2024-Present</span>
+                <h3 class="text-xl font-semibold mt-1 mb-2">The Current Era</h3>
+                <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                  The field continues rapid advancement: reasoning models (o1, o3), multimodal agents, open-weight models rivaling proprietary ones (Llama 3, Mistral, Qwen), and AI systems capable of extended autonomous work. The race toward AGI intensifies.
+                </p>
+                <div class="mt-3 text-xs text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+                  Ongoing development
+                </div>
+              </div>
+            </div>
+            <div class="absolute left-8 md:left-1/2 w-5 h-5 bg-fluent-accent rounded-full timeline-dot active transform -translate-x-1/2 mt-6"></div>
+            <div class="md:hidden ml-16 acrylic-strong rounded-2xl p-6 fluent-shadow reveal-effect flex-1">
+              <span class="text-fluent-accent font-semibold text-sm">2024-Present</span>
+              <h3 class="text-xl font-semibold mt-1 mb-2">The Current Era</h3>
+              <p class="text-fluent-textSecondary dark:text-fluent-textSecondaryDark text-sm leading-relaxed">
+                Reasoning models, multimodal agents, and the race toward AGI continues.
+              </p>
+            </div>
+            <div class="hidden md:block md:w-1/2"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="acrylic-strong rounded-3xl p-8 md:p-12 fluent-shadow-lg">
+        <h2 class="text-2xl md:text-3xl font-semibold mb-6">About This Timeline</h2>
+        <div class="space-y-4 text-fluent-textSecondary dark:text-fluent-textSecondaryDark leading-relaxed">
+          <p>
+            This timeline traces the evolution of generative AI from its theoretical foundations to today's sophisticated systems. Each milestone represents years of research, countless experiments, and incremental discoveries.
+          </p>
+          <p>
+            The acceleration in recent years is unprecedented. What took decades to achieve in early neural network research now happens in months. We are witnessing a technological transformation comparable to the industrial or digital revolutions.
+          </p>
+          <p class="text-sm">
+            Built with Microsoft Fluent Design principles: acrylic materials, depth, light, and purposeful motion.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-fluent-border dark:border-fluent-borderDark py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-fluent-textSecondary dark:text-fluent-textSecondaryDark">
+      <p>2024 GenAI Timeline. Information sourced from academic papers and official announcements.</p>
+      <p>Designed with <span class="text-fluent-accent">Fluent Design</span></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Dark mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    // Check for saved preference or system preference
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+    });
+
+    // Scroll animations for timeline items
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.timeline-item').forEach(item => {
+      observer.observe(item);
+    });
+
+    // Reveal effect for cards
+    document.querySelectorAll('.reveal-effect').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
